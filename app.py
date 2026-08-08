@@ -36,6 +36,7 @@ st.markdown(
               background:#f0f1f7;color:#4a4e5e;font-size:.75rem;}
       .metric-card {padding:1rem 1.1rem;border:1px solid #e8e9f1;border-radius:16px;background:#fff;}
       .small-muted {color:#74798b;font-size:.85rem;}
+      .st-key-language-switch {max-width:250px;margin-left:auto;position:relative;z-index:2;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -190,13 +191,15 @@ def reset_localized_content() -> None:
         st.session_state.pop(key, None)
 
 
-language_choice = st.segmented_control(
-    "Language / 語言",
-    options=("中文", "English"),
-    key="language_choice",
-    on_change=reset_localized_content,
-    label_visibility="collapsed",
-)
+with st.container(key="language-switch"):
+    language_choice = st.segmented_control(
+        "Language / 語言",
+        options=("中文", "English"),
+        key="language_choice",
+        on_change=reset_localized_content,
+        label_visibility="collapsed",
+        width="stretch",
+    )
 language = "zh-TW" if language_choice == "中文" else "en"
 
 
@@ -377,7 +380,10 @@ elif section == "library":
                 st.link_button(t("open_source"), paper.source_url)
             chunks = store.list_chunks(paper.id)
             st.caption(t("chunk_count").format(count=len(chunks)))
-            if paper.source != "demo" and st.button(t("delete"), key=f"delete-{paper.id}"):
+            if paper.source not in {"demo", "curated_arxiv"} and st.button(
+                t("delete"),
+                key=f"delete-{paper.id}",
+            ):
                 store.delete_paper(paper.id)
                 st.cache_resource.clear()
                 st.rerun()
