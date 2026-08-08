@@ -1,0 +1,16 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+data/*.db
+data/*.sqlite*
+data/uploads/
+*.pdf
+*.zip
+*.log
+.DS_Store
