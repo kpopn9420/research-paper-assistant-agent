@@ -21,7 +21,7 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      .block-container {max-width: 1180px; padding-top: 2rem; padding-bottom: 4rem;}
+      .block-container {max-width: 1180px; padding-top: 4.75rem; padding-bottom: 4rem;}
       [data-testid="stSidebar"] {border-right: 1px solid #e7e9f2;}
       .eyebrow {font-size: .78rem; font-weight: 750; letter-spacing: .12em;
                 color: #5B5BD6; text-transform: uppercase;}
@@ -36,7 +36,12 @@ st.markdown(
               background:#f0f1f7;color:#4a4e5e;font-size:.75rem;}
       .metric-card {padding:1rem 1.1rem;border:1px solid #e8e9f1;border-radius:16px;background:#fff;}
       .small-muted {color:#74798b;font-size:.85rem;}
-      .st-key-language-switch {max-width:250px;margin-left:auto;position:relative;z-index:2;}
+      .st-key-language-switch {
+        max-width:250px;
+        margin:0 0 .75rem auto;
+        position:relative;
+        z-index:2;
+      }
     </style>
     """,
     unsafe_allow_html=True,
