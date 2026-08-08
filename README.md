@@ -11,6 +11,8 @@ citations. The public demo works without a paid API; OpenAI-powered synthesis is
 ## What it demonstrates
 
 - A real, bounded LangGraph workflow used by every UI action
+- One-click Traditional Chinese / English interface with bilingual query expansion
+- Curated example questions that help first-time visitors discover the Agent's capabilities
 - Full-PDF parsing with page-aware, overlapping evidence chunks
 - Zero-cost hybrid word and character TF-IDF retrieval
 - Evidence-grounded comparison with exact page citations

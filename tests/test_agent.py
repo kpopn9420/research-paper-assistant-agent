@@ -41,3 +41,17 @@ def test_comparison_is_grounded_in_two_selected_papers(tmp_path):
     assert "p." in response.answer
     assert "Evidence-grounded comparison" in response.answer
 
+
+def test_chinese_interface_gets_chinese_trace_and_comparison(tmp_path):
+    agent = make_agent(tmp_path)
+
+    response = agent.run(
+        "比較研究方法與評估方式",
+        requested_intent="compare",
+        paper_ids=("demo-agent-001", "demo-rag-002"),
+        language="zh-TW",
+    )
+
+    assert response.trace[0] == "規劃器 → 論文比較"
+    assert "具證據依據的論文比較" in response.answer
+    assert "第 1 頁" in response.answer

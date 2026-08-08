@@ -23,7 +23,13 @@ class PaperServices:
     def search(self, query: str, limit: int = 5) -> list[SearchResult]:
         return self.retriever.search(query, limit=limit)
 
-    def compare(self, first_id: str, second_id: str, focus: str = "") -> Comparison:
+    def compare(
+        self,
+        first_id: str,
+        second_id: str,
+        focus: str = "",
+        language: str = "en",
+    ) -> Comparison:
         first = self.store.get_paper(first_id)
         second = self.store.get_paper(second_id)
         if first is None or second is None:
@@ -39,7 +45,21 @@ class PaperServices:
         second_quote = _excerpt(second_hits[0].chunk.content if second_hits else second.abstract)
         first_page = first_hits[0].chunk.page if first_hits else 1
         second_page = second_hits[0].chunk.page if second_hits else 1
-        markdown = f"""
+        if language == "zh-TW":
+            markdown = f"""
+### 具證據依據的論文比較
+
+| 比較面向 | {first.title} | {second.title} |
+|---|---|---|
+| 研究焦點 | {first.abstract} | {second.abstract} |
+| 檢索證據 | {first_quote} **[{first.title}，第 {first_page} 頁]** | {second_quote} **[{second.title}，第 {second_page} 頁]** |
+| 資料來源 | {first.source} | {second.source} |
+
+**分析說明：** 表格會區分論文原文證據與分析者的解讀。Live AI 模式可以擴充分析，
+但仍必須保留以上頁碼引用。
+""".strip()
+        else:
+            markdown = f"""
 ### Evidence-grounded comparison
 
 | Dimension | {first.title} | {second.title} |
@@ -94,4 +114,3 @@ def stable_upload_id(filename: str, content: bytes) -> str:
 def _excerpt(text: str, length: int = 260) -> str:
     compact = re.sub(r"\s+", " ", text).strip()
     return compact if len(compact) <= length else compact[:length].rsplit(" ", 1)[0] + "…"
-
